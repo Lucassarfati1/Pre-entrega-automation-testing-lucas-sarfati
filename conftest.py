@@ -8,7 +8,16 @@ from selenium import webdriver
 def driver(request):
     """Inicia Chrome y captura una evidencia si el test falla."""
 
-    navegador = webdriver.Chrome()
+    opciones = webdriver.ChromeOptions()
+    opciones.add_experimental_option(
+        "prefs",
+        {
+            "credentials_enable_service": False,
+            "profile.password_manager_enabled": False,
+            "profile.password_manager_leak_detection": False,
+        },
+    )
+    navegador = webdriver.Chrome(options=opciones)
     navegador.maximize_window()
 
     yield navegador
