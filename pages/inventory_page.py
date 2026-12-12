@@ -7,6 +7,7 @@ from selenium.webdriver.support import expected_conditions as EC
 class InventoryPage:
     INVENTORY_ITEMS = (By.CLASS_NAME, "inventory_item")
     PRODUCT_NAME = (By.CLASS_NAME, "inventory_item_name")
+    PRODUCT_PRICE = (By.CLASS_NAME, "inventory_item_price")
     PRODUCT_PRICES = (By.CSS_SELECTOR, '[data-test="inventory-item-price"]')
     ADD_TO_CART_BUTTONS = (By.CSS_SELECTOR, 'button[data-test^="add-to-cart"]')
     CART_BADGE = (By.CLASS_NAME, "shopping_cart_badge")
@@ -19,7 +20,58 @@ class InventoryPage:
         self.wait = WebDriverWait(driver, 10)
 
     def obtener_botones_agregar(self):
+        self.wait.until(
+            lambda driver: len(driver.find_elements(*self.ADD_TO_CART_BUTTONS)) == 6
+        )
         return self.driver.find_elements(*self.ADD_TO_CART_BUTTONS)
+
+    def obtener_cantidad_botones_agregar(self):
+        return len(self.obtener_botones_agregar())
+
+    def botones_agregar_visibles_con_texto(self, texto):
+        botones = self.obtener_botones_agregar()
+        return bool(botones) and all(
+            boton.is_displayed() and boton.text == texto for boton in botones
+        )
+
+    def obtener_titulo_catalogo(self):
+        return self.wait.until(
+            EC.visibility_of_element_located((By.CLASS_NAME, "title"))
+        ).text
+
+    def obtener_cantidad_productos(self):
+        self.wait.until(
+            lambda driver: len(driver.find_elements(*self.INVENTORY_ITEMS)) > 0
+        )
+        return len(self.driver.find_elements(*self.INVENTORY_ITEMS))
+
+    def obtener_datos_primer_producto(self):
+        producto = self.wait.until(
+            EC.visibility_of_element_located(self.INVENTORY_ITEMS)
+        )
+        nombre = producto.find_element(*self.PRODUCT_NAME).text
+        precio = producto.find_element(*self.PRODUCT_PRICE).text
+        return nombre, precio
+
+    def controles_catalogo_visibles(self):
+        menu_visible = self.wait.until(
+            EC.visibility_of_element_located(self.MENU_BUTTON)
+        ).is_displayed()
+        filtro_visible = self.wait.until(
+            EC.visibility_of_element_located(self.SORT_CONTAINER)
+        ).is_displayed()
+        return menu_visible and filtro_visible
+
+    def agregar_primer_producto(self):
+        producto = self.wait.until(
+            EC.visibility_of_element_located(self.INVENTORY_ITEMS)
+        )
+        nombre = producto.find_element(*self.PRODUCT_NAME).text
+        producto.find_element(*self.ADD_TO_CART_BUTTONS).click()
+        self.wait.until(
+            lambda driver: driver.find_element(*self.CART_BADGE).text == "1"
+        )
+        return nombre
 
     def abrir_menu_lateral(self):
         self.wait.until(EC.element_to_be_clickable(self.MENU_BUTTON)).click()

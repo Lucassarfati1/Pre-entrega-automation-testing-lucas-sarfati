@@ -1,74 +1,45 @@
-# Pre-entrega - Automation Testing
+# SauceDemo UI Tests
 
-## Descripción
+Pruebas funcionales de interfaz para SauceDemo con Python, Selenium y Pytest.
 
-Proyecto de automatización de pruebas funcionales para el sitio [SauceDemo](https://www.saucedemo.com/), desarrollado con Python, Selenium WebDriver y Pytest.
+## Cobertura
 
-El objetivo es validar funcionalidades principales del sitio mediante pruebas automatizadas de interfaz de usuario.
+| Flujo | Test | Checks principales |
+|---|---|---|
+| Acceso | `test_chrome_abre_saucedemo` | Sitio cargado, título Swag Labs y campo de usuario visible. |
+| Acceso | `test_login_exitoso` | Login válido y llegada al catálogo. |
+| Catálogo | `test_catalogo_productos` | Título Products, productos presentes, primer nombre/precio, menú y filtro visibles. |
+| Carrito | `test_agregar_producto_al_carrito` | Primer artículo agregado, contador 1 y artículo presente en el carrito. |
+| Carrito | `test_agregar_seis_productos_al_carrito` | Seis botones disponibles, seis artículos agregados y mismos productos en el carrito. |
+| Catálogo | `test_productos_ordenados_por_precio_menor_a_mayor` | Filtro de precio ascendente y precios ordenados. |
+| Checkout | `test_compra_dos_productos_checkout` | Dos productos, formulario, resumen, finalización y confirmación de compra. |
+| Detalle | `test_agregar_y_quitar_producto_desde_detalle` | Detalle de Sauce Labs Backpack; botón y contador al agregar y quitar. |
+| Navegación | `test_menu_about_redirige_a_saucelabs` | Menú lateral y redirección HTTPS al dominio Sauce Labs. |
+| API | `test_obtener_post_por_id` | Estado HTTP y datos del post 1. |
+| API | `test_listar_posts_filtrados_por_usuario` | Respuesta de posts filtrada por usuario 1. |
+| API | `test_obtener_usuario_por_id` | Datos básicos del usuario 1. |
 
-## Tecnologías utilizadas
+Los tests de API usan JSONPlaceholder y requieren conexión a internet; no necesitan clave ni dependencias adicionales.
 
-- Python
-- Selenium WebDriver
-- Pytest
-- pytest-html
-- Google Chrome
-
-## Casos de prueba implementados
-
-1. **Apertura de SauceDemo** (`test_chrome_abre_saucedemo`): comprueba que cargue el sitio, que el título corresponda a Swag Labs y que el campo de usuario esté visible.
-2. **Inicio de sesión** (`test_login_exitoso`): inicia sesión con las credenciales de prueba y valida el acceso al catálogo.
-3. **Catálogo de productos** (`test_catalogo_productos`): verifica el título, la presencia de productos y los controles del menú y del filtro; también consulta el nombre y el precio de un producto.
-4. **Agregar un producto al carrito** (`test_agregar_producto_al_carrito`): agrega un producto, valida el contador y confirma que aparezca en el carrito.
-5. **Agregar los seis productos** (`test_agregar_seis_productos_al_carrito`): valida los botones de los productos, agrega todo el catálogo y comprueba que los seis artículos aparezcan en el carrito.
-6. **Ordenar por precio ascendente** (`test_productos_ordenados_por_precio_menor_a_mayor`): selecciona el filtro de menor a mayor y comprueba que los precios queden ordenados.
-7. **Completar una compra** (`test_compra_dos_productos_checkout`): agrega dos productos, verifica el carrito, completa los datos del cliente, valida el resumen y confirma el mensaje final del pedido.
-8. **Agregar y quitar desde el detalle** (`test_agregar_y_quitar_producto_desde_detalle`): abre el detalle de Sauce Labs Backpack, agrega el artículo y luego lo quita, verificando el botón y el contador del carrito en cada estado.
-9. **Enlace About** (`test_menu_about_redirige_a_saucelabs`): abre el menú lateral, selecciona About y comprueba que redirija al sitio HTTPS de Sauce Labs.
-
-## Requisitos previos
+## Requisitos
 
 - Python instalado.
 - Google Chrome instalado.
-- Git, para clonar el repositorio si corresponde.
 
 ## Instalación
 
-Clonar el repositorio y entrar en la carpeta del proyecto.
-
-```bash
-git clone https://github.com/Lucassarfati1/Pre-entrega-automation-testing-lucas-sarfati.git
-cd Pre-entrega-automation-testing-lucas-sarfati
-python -m pytest Tests/ -v -s --html=report.html --self-contained-html
-```
-
-Crear y activar un entorno virtual.
-
-En Windows PowerShell:
+Desde la carpeta del proyecto, en PowerShell:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-Instalar las dependencias:
+## Ejecutar y generar reporte
 
-```bash
-pip install -r requirements.txt
+```powershell
+python -m pytest Tests/ -v -s --html=report.html --self-contained-html
 ```
 
-## Ejecución de las pruebas
-
-Ejecutar todos los casos de prueba:
-
-```bash
-python -m pytest Tests/ -v -s
-```
-
-## Reportes
-
-El proyecto contempla la generación de reportes HTML para consultar los resultados de la ejecución de las pruebas.
-
-## Autor
-
-Lucas Sarfati
+El reporte [report.html](report.html) muestra el resultado, duración y detalles de cada test. Se genera en la raíz del proyecto.
